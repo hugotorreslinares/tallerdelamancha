@@ -57,22 +57,29 @@ get_header();
         <h3><?php esc_html_e( 'O escríbenos aquí', 'tinta-brava' ); ?></h3>
         <p style="color: var(--color-muted); margin-bottom: 1.5rem;"><?php esc_html_e( 'Te respondemos por correo. Si prefieres WhatsApp, usa el botón verde de la esquina.', 'tinta-brava' ); ?></p>
 
-        <?php if ( isset( $_GET['contacto'] ) && $_GET['contacto'] === 'ok' ) : ?>
-          <div class="callout" style="background: var(--color-moss-soft); border-left-color: var(--color-moss); padding: 1rem 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 0 0 1.5rem 0;">
+        <?php $contact_status = isset( $_GET['contacto'] ) ? sanitize_key( wp_unslash( $_GET['contacto'] ) ) : ''; ?>
+        <?php if ( 'ok' === $contact_status ) : ?>
+          <div class="callout" role="status">
             <strong><?php esc_html_e( '¡Gracias!', 'tinta-brava' ); ?></strong> <?php esc_html_e( 'Tu mensaje ha sido enviado. Te respondemos en menos de 24 horas.', 'tinta-brava' ); ?>
+          </div>
+        <?php elseif ( in_array( $contact_status, array( 'error', 'fail' ), true ) ) : ?>
+          <div class="callout callout--error" role="alert">
+            <strong><?php esc_html_e( 'No pudimos enviar tu mensaje.', 'tinta-brava' ); ?></strong>
+            <?php echo 'fail' === $contact_status ? esc_html__( 'Hubo un problema con el envío. Escríbenos por WhatsApp o a nuestro correo.', 'tinta-brava' ) : esc_html__( 'Completa nombre, correo y mensaje e inténtalo de nuevo.', 'tinta-brava' ); ?>
           </div>
         <?php endif; ?>
 
         <form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
           <input type="hidden" name="action" value="tinta_brava_contact">
           <?php wp_nonce_field( 'tinta_brava_contact', 'tinta_brava_contact_nonce' ); ?>
+          <div class="hp-field" aria-hidden="true"><label for="website">Sitio web</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="form-group">
             <label class="form-label" for="name"><?php esc_html_e( 'Nombre', 'tinta-brava' ); ?></label>
-            <input class="form-input" type="text" id="name" name="name" required />
+            <input class="form-input" type="text" id="name" name="name" autocomplete="name" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="email"><?php esc_html_e( 'Correo electrónico', 'tinta-brava' ); ?></label>
-            <input class="form-input" type="email" id="email" name="email" required />
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="subject"><?php esc_html_e( 'Asunto', 'tinta-brava' ); ?></label>

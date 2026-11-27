@@ -18,6 +18,7 @@ $posts = new WP_Query( array(
   <div class="container">
     <h1><?php the_title(); ?></h1>
     <?php if ( has_excerpt() ) : ?><p><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+    <?php tinta_brava_search_form(); ?>
   </div>
 </section>
 

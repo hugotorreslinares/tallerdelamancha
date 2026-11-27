@@ -46,6 +46,15 @@
 }
 .btn-outline:hover { border-color: var(--color-ink); }
 
+.btn-disabled,
+.btn-disabled:hover {
+  background: var(--color-line);
+  color: var(--color-muted);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Cards */
 .card {
   display: flex;
@@ -90,6 +99,21 @@
   margin-left: 0.5rem;
   vertical-align: middle;
 }
+
+.badge--sold-out { background: var(--color-line); color: var(--color-ink); }
+
+/* Aviso destacado (estado del producto, confirmaciones) */
+.callout {
+  margin: var(--space-4) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-moss-soft);
+  border-left: 4px solid var(--color-moss);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--color-fixed-dark);
+}
+
+.callout--error { background: color-mix(in srgb, var(--color-terracotta) 18%, white); border-left-color: var(--color-terracotta); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Grids */
 .grid { display: grid; gap: var(--space-5); }

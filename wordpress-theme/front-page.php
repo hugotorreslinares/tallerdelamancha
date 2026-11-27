@@ -32,7 +32,7 @@ if ( false !== $comma_pos ) {
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1 class="display"><?php echo $hero_title_html; ?></h1>
-      <p class="lead"><?php echo esc_html( get_theme_mod( 'tinta_brava_hero_lead', 'Kits de linograbado, serigrafía y litografía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto. Diseñados y armados en taller, con materiales que de verdad se usan.' ) ); ?></p>
+      <p class="lead"><?php echo esc_html( get_theme_mod( 'tinta_brava_hero_lead', 'Kits de linograbado y serigrafía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto. Diseñados y armados en taller, con materiales que de verdad se usan.' ) ); ?></p>
       <div class="hero-actions">
        <a class="btn btn-primary"
    href="<?php echo esc_url( get_theme_mod( 'tinta_brava_hero_button_1_url', home_url( '/kits/' ) ) ); ?>">
@@ -61,7 +61,6 @@ if ( false !== $comma_pos ) {
         <?php echo wp_get_attachment_image( get_theme_mod( 'tinta_brava_hero_image_2' ), 'medium', false, array( 'alt' => '', 'loading' => 'eager' ) ); ?>
     <?php endif; ?>
 </div>
-      <div class="hero-stamp">★ <?php esc_html_e( 'Disponibilidad limitada', 'tinta-brava' ); ?></div>
     </div>
   </div>
 </section>
@@ -71,7 +70,7 @@ if ( false !== $comma_pos ) {
   <div class="container">
     <header class="section-head">
       <h2><?php esc_html_e( 'Elige por dónde empezar', 'tinta-brava' ); ?></h2>
-      <p><?php esc_html_e( 'Tres técnicas, una misma idea: que termines con una estampa en la mano.', 'tinta-brava' ); ?></p>
+      <p><?php esc_html_e( 'Elige tu técnica: una misma idea, que termines con una estampa en la mano.', 'tinta-brava' ); ?></p>
     </header>
     <?php
     $categories = get_terms( array(
@@ -107,6 +106,7 @@ if ( false !== $comma_pos ) {
   $featured = new WP_Query( array(
     'post_type'      => 'product',
     'tax_query'      => tinta_brava_exclude_supplies_tax_query(),
+    'meta_query'     => array( array( 'key' => '_stock_status', 'value' => 'outofstock', 'compare' => '!=' ) ),
     'posts_per_page' => 1,
     'meta_key'       => 'total_sales',
     'orderby'        => 'meta_value_num',
@@ -116,6 +116,7 @@ if ( false !== $comma_pos ) {
     $featured = new WP_Query( array(
       'post_type'      => 'product',
       'tax_query'      => tinta_brava_exclude_supplies_tax_query(),
+      'meta_query'     => array( array( 'key' => '_stock_status', 'value' => 'outofstock', 'compare' => '!=' ) ),
       'posts_per_page' => 1,
       'orderby'        => 'date',
       'order'          => 'DESC',

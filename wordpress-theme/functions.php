@@ -88,7 +88,7 @@ function tinta_brava_customize_register( $wp_customize ) {
   $wp_customize->add_setting(
     'tinta_brava_hero_lead',
     array(
-      'default'           => 'Kits de linograbado, serigrafía y litografía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto.',
+      'default'           => 'Kits de linograbado y serigrafía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto.',
       'sanitize_callback' => 'sanitize_textarea_field',
     )
   );
@@ -500,16 +500,28 @@ add_action( 'save_post_fair', 'tinta_brava_save_fair' );
  * Formulario de contacto: handler
  */
 function tinta_brava_handle_contact_form() {
-  if ( ! isset( $_POST['tinta_brava_contact_nonce'] ) ) return;
-  if ( ! wp_verify_nonce( $_POST['tinta_brava_contact_nonce'], 'tinta_brava_contact' ) ) return;
+  $back = wp_get_referer() ?: home_url( '/contacto/' );
+  $back = remove_query_arg( 'contacto', $back );
 
-  $name    = sanitize_text_field( $_POST['name'] ?? '' );
-  $email   = sanitize_email( $_POST['email'] ?? '' );
-  $subject = sanitize_text_field( $_POST['subject'] ?? '' );
-  $message = sanitize_textarea_field( $_POST['message'] ?? '' );
+  if ( ! isset( $_POST['tinta_brava_contact_nonce'] ) || ! wp_verify_nonce( $_POST['tinta_brava_contact_nonce'], 'tinta_brava_contact' ) ) {
+    wp_safe_redirect( add_query_arg( 'contacto', 'fail', $back ) );
+    exit;
+  }
 
-  if ( empty( $name ) || empty( $email ) || empty( $message ) ) {
-    wp_die( __( 'Por favor completa todos los campos.', 'tinta-brava' ) );
+  // Honeypot: un humano no ve este campo; si viene lleno es un bot, se responde "ok" sin enviar.
+  if ( ! empty( $_POST['website'] ) ) {
+    wp_safe_redirect( add_query_arg( 'contacto', 'ok', $back ) );
+    exit;
+  }
+
+  $name    = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+  $email   = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+  $subject = sanitize_text_field( wp_unslash( $_POST['subject'] ?? '' ) );
+  $message = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
+
+  if ( '' === $name || ! is_email( $email ) || '' === $message ) {
+    wp_safe_redirect( add_query_arg( 'contacto', 'error', $back ) );
+    exit;
   }
 
   $to      = get_theme_mod( 'tinta_brava_email', 'hola@tintabrava.co' );
@@ -517,9 +529,9 @@ function tinta_brava_handle_contact_form() {
   $body    = sprintf( "Nombre: %s\nCorreo: %s\nAsunto: %s\n\nMensaje:\n%s", $name, $email, $subject, $message );
   $headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
 
-  wp_mail( $to, $subj, $body, $headers );
+  $sent = wp_mail( $to, $subj, $body, $headers );
 
-  wp_safe_redirect( add_query_arg( 'contacto', 'ok', wp_get_referer() ?: home_url( '/contacto/' ) ) );
+  wp_safe_redirect( add_query_arg( 'contacto', $sent ? 'ok' : 'fail', $back ) );
   exit;
 }
 add_action( 'admin_post_nopriv_tinta_brava_contact', 'tinta_brava_handle_contact_form' );

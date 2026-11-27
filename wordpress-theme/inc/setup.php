@@ -17,7 +17,7 @@ function tinta_brava_after_switch_theme() {
     'tinta_brava_instagram' => 'tintabrava',
     'tinta_brava_email'    => 'hola@tintabrava.co',
     'tinta_brava_hero_title' => 'Empieza a estampar en casa, una tirada a la vez.',
-    'tinta_brava_hero_lead'  => 'Kits de linograbado, serigrafía y litografía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto. Diseñados y armados en taller, con materiales que de verdad se usan.',
+    'tinta_brava_hero_lead'  => 'Kits de linograbado y serigrafía con todo lo que necesitas para aprender la técnica y terminar tu primer proyecto. Diseñados y armados en taller, con materiales que de verdad se usan.',
   );
   foreach ( $defaults as $key => $value ) {
     if ( false === get_theme_mod( $key ) ) {
@@ -87,3 +87,19 @@ function tinta_brava_redirect_old_product_slug() {
   exit;
 }
 add_action( 'template_redirect', 'tinta_brava_redirect_old_product_slug' );
+
+/**
+ * Una sola vez: el texto de portada guardado en el Personalizador todavía menciona litografía,
+ * que hoy no se vende. Solo se reemplaza si no fue editado a mano.
+ */
+function tinta_brava_migrate_hero_lead() {
+  if ( get_option( 'tinta_brava_hero_lead_v2' ) ) {
+    return;
+  }
+  $current = get_theme_mod( 'tinta_brava_hero_lead' );
+  if ( is_string( $current ) && false !== strpos( $current, 'Kits de linograbado, serigrafía y litografía con todo lo que necesitas' ) ) {
+    set_theme_mod( 'tinta_brava_hero_lead', str_replace( 'Kits de linograbado, serigrafía y litografía con todo lo que necesitas', 'Kits de linograbado y serigrafía con todo lo que necesitas', $current ) );
+  }
+  update_option( 'tinta_brava_hero_lead_v2', 1 );
+}
+add_action( 'init', 'tinta_brava_migrate_hero_lead' );

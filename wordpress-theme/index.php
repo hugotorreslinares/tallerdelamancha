@@ -9,12 +9,17 @@ get_header();
 
 <section class="page-header">
   <div class="container">
-    <?php if ( is_home() && ! is_front_page() ) : ?>
-      <h1><?php single_post_title(); ?></h1>
+    <?php if ( is_search() ) : ?>
+      <h1><?php printf( esc_html__( 'Resultados para «%s»', 'tinta-brava' ), esc_html( get_search_query() ) ); ?></h1>
+      <?php tinta_brava_search_form(); ?>
     <?php else : ?>
-      <h1><?php esc_html_e( 'Tutoriales', 'tinta-brava' ); ?></h1>
+      <?php if ( is_home() && ! is_front_page() ) : ?>
+        <h1><?php single_post_title(); ?></h1>
+      <?php else : ?>
+        <h1><?php esc_html_e( 'Tutoriales', 'tinta-brava' ); ?></h1>
+      <?php endif; ?>
+      <p><?php esc_html_e( 'Guías paso a paso, técnicas probadas en taller y respuestas a las preguntas que nos hacen por WhatsApp cada semana.', 'tinta-brava' ); ?></p>
     <?php endif; ?>
-    <p><?php esc_html_e( 'Guías paso a paso, técnicas probadas en taller y respuestas a las preguntas que nos hacen por WhatsApp cada semana.', 'tinta-brava' ); ?></p>
   </div>
 </section>
 
@@ -39,7 +44,8 @@ get_header();
         <?php the_posts_pagination( array( 'mid_size' => 2, 'prev_text' => '←', 'next_text' => '→' ) ); ?>
       </div>
     <?php else : ?>
-      <p><?php esc_html_e( 'Aún no hay tutoriales publicados.', 'tinta-brava' ); ?></p>
+      <p><?php echo is_search() ? esc_html__( 'No encontramos tutoriales con esa búsqueda. Prueba con otra palabra o mira todos los tutoriales.', 'tinta-brava' ) : esc_html__( 'Aún no hay tutoriales publicados.', 'tinta-brava' ); ?></p>
+      <?php if ( is_search() ) : ?><a class="btn btn-ghost" href="<?php echo esc_url( home_url( '/tutoriales/' ) ); ?>"><?php esc_html_e( 'Ver todos los tutoriales', 'tinta-brava' ); ?></a><?php endif; ?>
     <?php endif; ?>
   </div>
 </section>

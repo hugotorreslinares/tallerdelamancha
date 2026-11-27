@@ -158,7 +158,7 @@ a:hover { color: var(--color-ochre); }
 .theme-toggle {
   display: inline-grid;
   place-items: center;
-  width: 36px; height: 36px;
+  width: 44px; height: 44px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-line);
   background: transparent;
@@ -173,7 +173,7 @@ a:hover { color: var(--color-ochre); }
 .theme-toggle.is-dark .icon-moon { display: block; }
 .nav-toggle {
   display: none;
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -194,7 +194,7 @@ a:hover { color: var(--color-ochre); }
 .site-footer {
   background: var(--color-fixed-dark);
   color: var(--color-fixed-light);
-  padding: var(--space-9) 0 var(--space-6);
+  padding: var(--space-9) 0 5.5rem;
   margin-top: var(--space-9);
 }
 .site-footer h4 {
@@ -212,7 +212,8 @@ a:hover { color: var(--color-ochre); }
 }
 .brand-footer .brand-mark { background: var(--color-fixed-light); color: var(--color-fixed-dark); }
 .footer-tag { color: rgba(241,232,214,0.7); margin-top: var(--space-3); max-width: 32ch; }
-.footer-links li { margin-bottom: var(--space-2); font-size: var(--fs-sm); }
+.footer-links a, .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-links li { font-size: var(--fs-sm); }
 .footer-links a { color: rgba(241,232,214,0.8); }
 .footer-links a:hover { color: var(--color-ochre-soft); }
 .footer-bottom {
@@ -310,9 +311,7 @@ a:hover { color: var(--color-ochre); }
 
 .site-header.is-scrolled {
   box-shadow: var(--shadow-sm);
-  padding-top: 20px;
-  padding-bottom: 15px;
-  background-color: color-mix(in srgb, var(--color-paper-2) 24%, transparent);
+  background-color: color-mix(in srgb, var(--color-paper) 96%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

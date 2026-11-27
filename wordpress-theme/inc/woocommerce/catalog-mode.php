@@ -103,6 +103,11 @@ function tinta_brava_loop_whatsapp_button() {
   global $product;
   if ( ! $product ) return;
 
+  if ( tinta_brava_is_sold_out( $product ) ) {
+    tinta_brava_sold_out_button();
+    return;
+  }
+
   $is_coming = get_post_meta( $product->get_id(), '_tinta_brava_coming_soon', true );
   $message   = sprintf( 'Hola, me interesa el %s', $product->get_name() );
   $wa_url    = tinta_brava_whatsapp_url( $is_coming ? $message . ' (preventa)' : $message, 'Listado de WooCommerce' );

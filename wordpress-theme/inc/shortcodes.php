@@ -87,7 +87,9 @@ function tinta_brava_kit_card_shortcode( $atts ) {
       <?php endif; ?>
       <div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
         <a class="btn btn-primary" href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php esc_html_e( 'Ver detalles', 'tinta-brava' ); ?></a>
-        <a class="btn btn-whatsapp" href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener">WhatsApp</a>
+        <?php if ( tinta_brava_is_sold_out( $p ) ) : tinta_brava_sold_out_button(); else : ?>
+          <a class="btn btn-whatsapp" href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener">WhatsApp</a>
+        <?php endif; ?>
       </div>
     </div>
   </article>

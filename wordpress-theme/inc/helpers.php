@@ -278,7 +278,7 @@ function tinta_brava_online_checkout_enabled() {
  * No imprime nada si la compra en línea está apagada o el producto no se puede comprar.
  */
 function tinta_brava_buy_button( $product, $extra_class = '' ) {
-  if ( ! tinta_brava_online_checkout_enabled() || ! $product || ! $product->is_purchasable() || ! $product->get_price() ) {
+  if ( ! tinta_brava_online_checkout_enabled() || ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() || ! $product->get_price() ) {
     return;
   }
   $url = add_query_arg( 'add-to-cart', $product->get_id(), wc_get_checkout_url() );
@@ -290,3 +290,91 @@ function tinta_brava_buy_button( $product, $extra_class = '' ) {
   );
 }
 
+/**
+ * ¿Producto agotado? (los pedidos en espera "bajo pedido" cuentan como disponibles).
+ */
+function tinta_brava_is_sold_out( $product ) {
+  return $product && ! $product->is_in_stock();
+}
+
+/**
+ * Botón deshabilitado que reemplaza a "Comprar"/"WhatsApp" cuando el producto está agotado.
+ */
+function tinta_brava_sold_out_button( $extra_class = '' ) {
+  printf(
+    '<span class="btn btn-disabled %s" role="link" aria-disabled="true">%s</span>',
+    esc_attr( $extra_class ),
+    esc_html__( 'Agotado por ahora', 'tinta-brava' )
+  );
+}
+
+/**
+ * Textos de envío y pago de la ficha, según si la compra en línea está activa.
+ * Única fuente: no repetirlos en las descripciones de los productos.
+ */
+function tinta_brava_purchase_note() {
+  return array(
+    'shipping' => __( 'Envío sin costo en la zona de cobertura de Bogotá (entre la Av. Primero de Mayo y la Calle 183, y entre la Av. Ciudad de Cali y la Carrera 7); $15.000 al resto de Colombia. Llega en 2-3 días hábiles.', 'tinta-brava' ),
+    'payment'  => tinta_brava_online_checkout_enabled()
+      ? __( 'Pago en línea seguro con Wompi.', 'tinta-brava' )
+      : __( 'Pago por transferencia (Bancolombia, Nequi o Daviplata); coordinamos por WhatsApp.', 'tinta-brava' ),
+  );
+}
+
+/**
+ * ¿Hay alguna feria próxima publicada?
+ */
+function tinta_brava_has_upcoming_fair() {
+  $q = tinta_brava_get_fairs( array(
+    'posts_per_page' => 1,
+    'fields'         => 'ids',
+    'meta_query'     => array(
+      array( 'key' => 'fair_date', 'value' => current_time( 'Y-m-d' ), 'compare' => '>=', 'type' => 'DATE' ),
+    ),
+  ) );
+  return $q->have_posts();
+}
+
+/**
+ * Formulario de búsqueda del blog (la búsqueda solo trae entradas, ver pre_get_posts).
+ */
+function tinta_brava_search_form() {
+  ?>
+  <form role="search" class="search-form" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+    <label>
+      <span class="sr-only"><?php esc_html_e( 'Buscar tutoriales', 'tinta-brava' ); ?></span>
+      <input type="search" class="search-field" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Buscar tutoriales…', 'tinta-brava' ); ?>" />
+    </label>
+    <button type="submit" class="search-submit"><?php esc_html_e( 'Buscar', 'tinta-brava' ); ?></button>
+  </form>
+  <?php
+}
+
+function tinta_brava_search_only_posts( $query ) {
+  if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+    $query->set( 'post_type', 'post' );
+  }
+}
+add_action( 'pre_get_posts', 'tinta_brava_search_only_posts' );
+
+/**
+ * Con la compra en línea apagada, mi cuenta no se muestra.
+ */
+function tinta_brava_block_account_page() {
+  if ( ! tinta_brava_online_checkout_enabled() && function_exists( 'is_account_page' ) && is_account_page() ) {
+    wp_safe_redirect( home_url( '/kits/' ) );
+    exit;
+  }
+}
+add_action( 'template_redirect', 'tinta_brava_block_account_page', 5 );
+
+/**
+ * /shop/ duplica /kits/: se redirige.
+ */
+function tinta_brava_redirect_shop_page() {
+  if ( function_exists( 'is_shop' ) && is_shop() && ! is_post_type_archive( 'fair' ) ) {
+    wp_safe_redirect( home_url( '/kits/' ), 301 );
+    exit;
+  }
+}
+add_action( 'template_redirect', 'tinta_brava_redirect_shop_page', 5 );

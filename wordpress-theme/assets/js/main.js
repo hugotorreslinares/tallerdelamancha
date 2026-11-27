@@ -48,21 +48,27 @@
     btn.addEventListener('click', () => {
       const open = item.getAttribute('aria-expanded') === 'true';
       item.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
     });
   });
 
-  // Filtros de catálogo
-  document.querySelectorAll('.kit-filter').forEach(btn => {
+  // Filtros de catálogo (el enlace /kits/#serigrafia llega ya filtrado)
+  const filterButtons = document.querySelectorAll('.kit-filter');
+  const applyFilter = (btn) => {
+    filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('[data-cat]').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+    });
+  };
+  filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const group = btn.parentElement;
-      group.querySelectorAll('.kit-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      const filter = btn.dataset.filter;
-      document.querySelectorAll('[data-cat]').forEach(card => {
-        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
-      });
+      applyFilter(btn);
+      history.replaceState(null, '', btn.dataset.filter === 'all' ? location.pathname : '#' + btn.dataset.filter);
     });
   });
+  const fromHash = Array.from(filterButtons).find(b => b.dataset.filter === location.hash.slice(1));
+  if (fromHash) applyFilter(fromHash);
 
   // Modo oscuro
   const themeToggle = document.getElementById('theme-toggle');
@@ -95,12 +101,26 @@
     });
   }
 
-  // Galería producto
+  // Galería producto: la miniatura cambia la imagen principal
+  const galleryImg = document.querySelector('#gallery-main img');
   document.querySelectorAll('.gallery-thumb').forEach(thumb => {
     thumb.addEventListener('click', () => {
-      const group = thumb.parentElement;
-      group.querySelectorAll('.gallery-thumb').forEach(t => t.setAttribute('aria-current', 'false'));
+      thumb.parentElement.querySelectorAll('.gallery-thumb').forEach(t => t.setAttribute('aria-current', 'false'));
       thumb.setAttribute('aria-current', 'true');
+      if (galleryImg && thumb.dataset.src) {
+        galleryImg.src = thumb.dataset.src;
+        if (thumb.dataset.srcset) galleryImg.srcset = thumb.dataset.srcset;
+        else galleryImg.removeAttribute('srcset');
+      }
     });
   });
+
+  // Barra de compra fija (móvil): se oculta mientras el botón principal está a la vista
+  const sticky = document.getElementById('product-sticky');
+  const mainCta = document.getElementById('product-cta');
+  if (sticky && mainCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      sticky.classList.toggle('is-hidden', entry.isIntersecting);
+    }).observe(mainCta);
+  }
 })();

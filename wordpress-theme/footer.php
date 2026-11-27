@@ -31,9 +31,9 @@
     <div>
       <h4><?php esc_html_e( 'Catálogo', 'tinta-brava' ); ?></h4>
       <ul class="footer-links">
-        <li><a href="<?php echo esc_url( home_url( '/kits/#linograbado' ) ); ?>"><?php esc_html_e( 'Linograbado', 'tinta-brava' ); ?></a></li>
-        <li><a href="<?php echo esc_url( home_url( '/kits/#serigrafia' ) ); ?>"><?php esc_html_e( 'Serigrafía', 'tinta-brava' ); ?></a></li>
-        <li><a href="<?php echo esc_url( home_url( '/kits/#litografia' ) ); ?>"><?php esc_html_e( 'Litografía', 'tinta-brava' ); ?></a></li>
+        <?php foreach ( (array) get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => true ) ) as $footer_cat ) : if ( ! isset( $footer_cat->slug ) || in_array( $footer_cat->slug, array( 'insumos', 'uncategorized' ), true ) ) { continue; } ?>
+          <li><a href="<?php echo esc_url( home_url( '/kits/#' . $footer_cat->slug ) ); ?>"><?php echo esc_html( $footer_cat->name ); ?></a></li>
+        <?php endforeach; ?>
       </ul>
     </div>
     <div>

@@ -66,10 +66,6 @@ get_header();
     endif;
     ?>
 
-    <div class="fair-map" aria-label="Mapa de ferias en Bogotá">
-      <p><?php esc_html_e( 'Mapa de ferias en Bogotá ', 'tinta-brava' ); ?></p>
-    </div>
-
     <h2 style="margin-top: 3rem;"><?php esc_html_e( 'Ferias pasadas', 'tinta-brava' ); ?></h2>
     <p style="color: var(--color-muted); margin-bottom: 2rem;"><?php esc_html_e( 'Algunas de las ferias donde ya estuvimos.', 'tinta-brava' ); ?></p>
 
