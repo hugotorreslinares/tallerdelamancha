@@ -87,7 +87,8 @@ function tinta_brava_whatsapp_url( $message = '', $origin = '' ) {
   $num  = get_theme_mod( 'tinta_brava_whatsapp', '573000000000' );
   $text = '' !== $message ? $message : 'Hola, quiero información de ' . get_bloginfo( 'name' );
   if ( '' !== $origin ) {
-    $text .= "\n\n(Desde: " . $origin . ')';
+    // Sin salto de línea: esc_url() elimina %0A del enlace.
+    $text .= ' (Desde: ' . $origin . ')';
   }
   return 'https://wa.me/' . $num . '?text=' . rawurlencode( $text );
 }
