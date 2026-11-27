@@ -979,6 +979,7 @@ a:hover { color: var(--color-ochre); }
 }
 .product-note { font-size: var(--fs-sm); color: var(--color-muted); margin-top: var(--space-4); }
 .product-section-block { padding: var(--space-7) 0 0; }
+.product-section-block .post-content-page { margin: 0; max-width: 68ch; }
 .section-cta.product-section-block { padding: var(--space-7) 0; }
 .product-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-6) 0; }
 
