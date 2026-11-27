@@ -132,7 +132,7 @@ a:hover { color: var(--color-ochre); }
   border-radius: 5px;
   font-size: 18px;
 }
-.brand-name { letter-spacing: -0.01em; }
+.brand-name { letter-spacing: -0.01em; white-space: nowrap; }
 
 .primary-nav {
   display: flex;
@@ -149,6 +149,7 @@ a:hover { color: var(--color-ochre); }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
   color: var(--color-ink);
 }
 .primary-nav a:hover { color: var(--color-ochre); }
@@ -268,8 +269,8 @@ a:hover { color: var(--color-ochre); }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
 
-/* Menú móvil */
-@media (max-width: 900px) {
+/* Menú móvil (hasta 1100 px: con 5 enlaces + CTA no cabe en una fila) */
+@media (max-width: 1100px) {
   .nav-toggle { display: flex; }
   .primary-nav {
     position: fixed;

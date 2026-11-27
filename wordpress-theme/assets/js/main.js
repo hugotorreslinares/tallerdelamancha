@@ -6,7 +6,7 @@
   const navToggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('primary-nav');
   if (navToggle && nav) {
-    const isMobile = window.matchMedia('(max-width: 900px)');
+    const isMobile = window.matchMedia('(max-width: 1100px)');
     const setOpen = (open) => {
       navToggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
