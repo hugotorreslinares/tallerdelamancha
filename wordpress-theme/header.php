@@ -46,8 +46,6 @@
         <span class="brand-mark custom-logo" aria-hidden="true">
           <img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" />
         </span>
-      <?php else : ?>
-        <span class="brand-mark" aria-hidden="true">◐</span>
       <?php endif; ?>
       <span class="brand-name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
     </a>

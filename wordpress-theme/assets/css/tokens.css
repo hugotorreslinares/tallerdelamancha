@@ -67,13 +67,14 @@
 
   /* Sombras */
   --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05);
-  --shadow-md: 0 4px 14px rgba(26, 26, 26, 0.08);
-  --shadow-lg: 0 18px 40px rgba(26, 26, 26, 0.12);
+  --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.06);
+  --shadow-lg: 0 8px 24px rgba(26, 26, 26, 0.06);
 
   /* Transiciones */
-  --t-fast: 150ms ease;
-  --t-base: 250ms ease;
-  --t-slow: 400ms ease;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 200ms var(--ease);
+  --t-slow: 400ms var(--ease);
 }
 
 /* Modo oscuro: sigue las preferencias del sistema si no hay elección explícita */

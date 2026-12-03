@@ -40,8 +40,8 @@ get_header();
         $city     = get_post_meta( get_the_ID(), 'fair_city', true );
         $stand    = get_post_meta( get_the_ID(), 'fair_stand', true );
         $time     = get_post_meta( get_the_ID(), 'fair_time', true );
-        $day      = $date ? date( 'd', strtotime( $date ) ) : '';
-        $month    = $date ? date( 'M Y', strtotime( $date ) ) : '';
+        $day      = $date ? date_i18n( 'd', strtotime( $date ) ) : '';
+        $month    = $date ? date_i18n( 'M Y', strtotime( $date ) ) : '';
     ?>
       <article class="fair-card">
         <div class="fair-date">
@@ -88,7 +88,7 @@ get_header();
         <div class="card">
           <div class="card-img"><?php if ( has_post_thumbnail() ) : the_post_thumbnail( 'tinta-brava-card' ); endif; ?></div>
           <div class="card-body">
-            <p class="meta"><?php echo $date ? esc_html( date( 'M Y', strtotime( $date ) ) ) : ''; ?></p>
+            <p class="meta"><?php echo $date ? esc_html( date_i18n( 'M Y', strtotime( $date ) ) ) : ''; ?></p>
             <h3><?php the_title(); ?></h3>
             <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 16 ) ); ?></p>
           </div>

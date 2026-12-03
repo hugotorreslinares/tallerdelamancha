@@ -77,7 +77,7 @@
 .woocommerce table.shop_table tfoot th { font-weight: 600; }
 .woocommerce table.shop_table .order-total th,
 .woocommerce table.shop_table .order-total td,
-.woocommerce table.shop_table .cart-subtotal + tr th { font-size: var(--fs-md); font-weight: 700; }
+.woocommerce table.shop_table .cart-subtotal + tr th { font-size: var(--fs-md); font-weight: 600; }
 .woocommerce table.cart img { width: 64px; height: auto; border-radius: var(--radius-sm); }
 .woocommerce a.remove { color: var(--color-terracotta); font-size: var(--fs-lg); text-decoration: none; }
 .woocommerce .quantity input.qty { width: 4.5rem; padding: 0.5rem; border: 1.5px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-paper-2); color: var(--color-ink); }
@@ -104,10 +104,8 @@
   color: var(--color-fixed-light);
   border: 2px solid transparent;
   border-radius: var(--radius-sm);
-  font: 700 var(--fs-base) var(--font-sans);
-  letter-spacing: 0.06em;
+  font: 600 var(--fs-base) var(--font-sans);
   text-align: center;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .woocommerce #place_order:hover,
@@ -120,9 +118,7 @@
   color: var(--color-ink);
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-sm);
-  font: 700 var(--fs-sm) var(--font-sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 600 var(--fs-sm) var(--font-sans);
   cursor: pointer;
 }
 .woocommerce a.button:hover, .woocommerce button.button:hover { background: var(--color-ink); color: var(--color-paper); }

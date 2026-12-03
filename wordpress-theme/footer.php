@@ -22,7 +22,6 @@
       </a>
       <?php else : ?>   
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand brand-footer">
-        <span class="brand-mark" aria-hidden="true">◐</span>
         <span class="brand-name"><?php bloginfo( 'name' ); ?></span>
       </a>
          <?php endif; ?>

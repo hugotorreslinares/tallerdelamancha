@@ -4,21 +4,20 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.85rem 1.4rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-sm);
   line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
   border: 2px solid transparent;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn:active { transform: translateY(1px); }
-.btn-lg { padding: 1.1rem 1.8rem; font-size: var(--fs-base); }
+.btn-lg { min-height: 3rem; padding: 0 var(--space-6); font-size: var(--fs-base); }
 
 .btn-primary {
   background: var(--color-terracotta);
@@ -62,10 +61,10 @@
   background: var(--color-paper-2);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: transform var(--t-base), box-shadow var(--t-base);
+  transition: border-color var(--t-fast);
   border: 1px solid var(--color-line);
 }
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.card:hover { border-color: color-mix(in srgb, var(--color-ink) 28%, var(--color-line)); }
 .card-img {
   aspect-ratio: 4 / 3;
   background-color: var(--color-ochre-soft);
@@ -89,12 +88,10 @@
   display: inline-block;
   font-family: var(--font-sans);
   font-size: var(--fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 500;
   background: var(--color-ochre-soft);
   color: var(--color-ochre);
-  padding: 0.2rem 0.6rem;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-pill);
   margin-left: 0.5rem;
   vertical-align: middle;
@@ -114,6 +111,18 @@
 
 .callout--error { background: color-mix(in srgb, var(--color-terracotta) 18%, white); border-left-color: var(--color-terracotta); }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.contact-icon svg { width: 1.25rem; height: 1.25rem; }
 
 /* Grids */
 .grid { display: grid; gap: var(--space-5); }
@@ -162,13 +171,13 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
   background: var(--color-moss);
   color: var(--color-fixed-light);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-weight: 600;
 }

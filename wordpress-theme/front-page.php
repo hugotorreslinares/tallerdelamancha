@@ -19,6 +19,7 @@ $hero_frame_image = wp_get_attachment_image_url( get_theme_mod( 'tinta_brava_her
 
 // La última frase (tras la última coma) se muestra en cursiva de acento.
 $hero_title = get_theme_mod( 'tinta_brava_hero_title', 'Empieza a estampar en casa, una tirada a la vez.' );
+$hero_title = rtrim( $hero_title, '. ' );
 $comma_pos  = strrpos( $hero_title, ',' );
 if ( false !== $comma_pos ) {
   $hero_title_html = esc_html( substr( $hero_title, 0, $comma_pos + 1 ) )
@@ -175,7 +176,7 @@ if ( false !== $comma_pos ) {
   <div class="container">
     <header class="section-head">
       <h2><?php esc_html_e( 'Por qué aprender a estampar', 'tinta-brava' ); ?></h2>
-      <p><?php esc_html_e( 'El grabado es una de las técnicas más antiguas y más gratificantes. Te obliga a ir lento, a mirar y a decidir cada línea.', 'tinta-brava' ); ?></p>
+      <p><?php esc_html_e( 'Estampar te obliga a ir despacio, mirar y decidir cada línea.', 'tinta-brava' ); ?></p>
     </header>
     <div class="grid grid-3">
       <article class="feature">
@@ -184,11 +185,11 @@ if ( false !== $comma_pos ) {
       </article>
       <article class="feature">
         <h3><?php esc_html_e( 'Terminas con algo real', 'tinta-brava' ); ?></h3>
-        <p><?php esc_html_e( 'Tu primera estampa enmarcada vale más que cualquier curso en vídeo que dejaste a la mitad.', 'tinta-brava' ); ?></p>
+        <p><?php esc_html_e( 'Tu primera estampa enmarcada vale más que cualquier curso en video que dejaste a la mitad.', 'tinta-brava' ); ?></p>
       </article>
       <article class="feature">
         <h3><?php esc_html_e( 'Comunidad en ferias', 'tinta-brava' ); ?></h3>
-        <p><?php esc_html_e( 'En Bogotá hay un circuito enorme de ferias de diseño. Vas a encontrar tu gente.', 'tinta-brava' ); ?></p>
+        <p><?php esc_html_e( 'Estamos en ferias de diseño de Bogotá con stand y demostraciones en vivo, y ahí puedes probar las herramientas.', 'tinta-brava' ); ?></p>
       </article>
     </div>
   </div>
@@ -208,7 +209,7 @@ $bogota_stamp_image = wp_get_attachment_image_url( get_theme_mod( 'tinta_brava_b
     <div class="made-in-bogota-copy">
       <p class="eyebrow"><?php esc_html_e( 'Hecho con tinta y paciencia', 'tinta-brava' ); ?></p>
       <h2 class="display made-in-bogota-title"><?php esc_html_e( 'Hecho', 'tinta-brava' ); ?> <span class="accent-italic"><?php esc_html_e( 'en Bogotá', 'tinta-brava' ); ?></span></h2>
-      <p class="lead"><?php esc_html_e( 'Somos un taller independiente que cree en el poder del dibujo, la impresión y el trabajo manual.', 'tinta-brava' ); ?></p>
+      <p class="lead"><?php esc_html_e( 'Taller independiente de grabado: diseñamos y armamos cada kit en Bogotá.', 'tinta-brava' ); ?></p>
     </div>
     <div class="made-in-bogota-stamp" aria-hidden="true">
       <?php if ( $bogota_stamp_image ) : ?>

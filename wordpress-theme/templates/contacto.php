@@ -20,42 +20,35 @@ get_header();
     <div class="contact-grid">
       <div class="contact-info">
         <h3><?php esc_html_e( 'Canales directos', 'tinta-brava' ); ?></h3>
-        <p style="color: var(--color-muted);"><?php esc_html_e( 'Si quieres un kit, resolver una duda, invitarnos a una feria o pedir un kit personalizado, escríbenos por aquí:', 'tinta-brava' ); ?></p>
+        <p class="meta"><?php esc_html_e( 'Si quieres un kit, resolver una duda, invitarnos a una feria o pedir un kit personalizado, escríbenos por aquí:', 'tinta-brava' ); ?></p>
         <div class="contact-channels">
           <a class="contact-channel" href="<?php echo esc_url( tinta_brava_whatsapp_url( '', 'Contacto' ) ); ?>" target="_blank" rel="noopener">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-whatsapp); display: grid; place-items: center; color: white; flex-shrink: 0;">✉</div>
+            <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
             <div>
               <strong>WhatsApp</strong>
               <span>+<?php echo esc_html( tinta_brava_phone_link() ); ?> · <?php esc_html_e( 'Respuesta en horas', 'tinta-brava' ); ?></span>
             </div>
           </a>
           <a class="contact-channel" href="<?php echo esc_url( tinta_brava_instagram_url() ); ?>" target="_blank" rel="noopener">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); display: grid; place-items: center; color: white; flex-shrink: 0;">◉</div>
+            <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></span>
             <div>
               <strong>Instagram</strong>
               <span>@<?php echo esc_html( get_theme_mod( 'tinta_brava_instagram', 'eltallerdelamancha' ) ); ?> · <?php esc_html_e( 'DM abiertas', 'tinta-brava' ); ?></span>
             </div>
           </a>
           <a class="contact-channel" href="<?php echo esc_url( tinta_brava_email_link() ); ?>">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-ink); display: grid; place-items: center; color: var(--color-paper); flex-shrink: 0;">@</div>
+            <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
             <div>
               <strong><?php esc_html_e( 'Correo', 'tinta-brava' ); ?></strong>
               <span><?php echo esc_html( get_theme_mod( 'tinta_brava_email', 'contacto@tallerdelamancha.com' ) ); ?></span>
             </div>
           </a>
-          <!-- <div class="contact-channel">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-moss); display: grid; place-items: center; color: var(--color-paper); flex-shrink: 0;">◐</div>
-            <div>
-              <strong><?php esc_html_e( 'Taller físico', 'tinta-brava' ); ?></strong>
-              <span>Chapinero, Bogotá · <?php esc_html_e( 'Con cita previa', 'tinta-brava' ); ?></span>
-            </div>
-          </div> -->
         </div>
       </div>
 
       <div>
         <h3><?php esc_html_e( 'O escríbenos aquí', 'tinta-brava' ); ?></h3>
-        <p style="color: var(--color-muted); margin-bottom: 1.5rem;"><?php esc_html_e( 'Te respondemos por correo. Si prefieres WhatsApp, usa el botón verde de la esquina.', 'tinta-brava' ); ?></p>
+        <p class="meta" style="margin-bottom: var(--space-5);"><?php esc_html_e( 'Te respondemos por correo. Si prefieres WhatsApp, usa el botón verde de la esquina.', 'tinta-brava' ); ?></p>
 
         <?php $contact_status = isset( $_GET['contacto'] ) ? sanitize_key( wp_unslash( $_GET['contacto'] ) ) : ''; ?>
         <?php if ( 'ok' === $contact_status ) : ?>
