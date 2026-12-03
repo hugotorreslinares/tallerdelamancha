@@ -397,8 +397,10 @@ a:hover { color: var(--color-ochre); }
     padding: var(--space-4) 0;
     font-size: var(--fs-md);
   }
-  .nav-cta {
+  .primary-nav a.nav-cta {
+    display: inline-flex;
     margin-top: var(--space-4);
+    padding: 0 var(--space-5);
     justify-content: center;
   }
   .theme-toggle {
