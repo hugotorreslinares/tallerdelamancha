@@ -612,3 +612,8 @@
 .search-form .search-field { width: 100%; padding: var(--space-3) var(--space-4); background: var(--color-paper-2); border: 1.5px solid var(--color-line); border-radius: var(--radius-md); }
 .search-form .search-submit { padding: 0 var(--space-5); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-sm); font-weight: 600; font-size: var(--fs-sm); }
 .error-404 .hero-actions { margin-top: var(--space-5); }
+
+/* Ferias */
+.fairs-empty { margin-top: var(--space-3); color: var(--color-muted); }
+.fairs-past { margin-top: var(--space-8); }
+.fairs-cta { margin-top: var(--space-8); }

@@ -11,7 +11,7 @@ get_header();
   <div class="container">
     <p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Inicio', 'tinta-brava' ); ?></a> / <?php esc_html_e( 'Ferias', 'tinta-brava' ); ?></p>
     <h1><?php esc_html_e( 'Ferias y eventos', 'tinta-brava' ); ?></h1>
-    <p><?php esc_html_e( 'Estaremos en estas ferias con stand propio, demostraciones en vivo y descuento especial por comprar en persona. Pásate, prueba las herramientas y resuelve dudas.', 'tinta-brava' ); ?></p>
+    <p><?php esc_html_e( 'Participamos en ferias de diseño, ilustración y arte en Bogotá, con stand propio y demostraciones en vivo. Pásate, prueba las herramientas y resuelve tus dudas.', 'tinta-brava' ); ?></p>
   </div>
 </section>
 
@@ -62,15 +62,11 @@ get_header();
       </article>
     <?php endwhile; wp_reset_postdata();
     else :
-      echo '<p>' . esc_html__( 'No hay ferias próximas en este momento. Síguenos en Instagram para enterarte de la próxima.', 'tinta-brava' ) . '</p>';
+      echo '<p class="fairs-empty">' . esc_html__( 'No hay ferias próximas en este momento. Síguenos en Instagram para enterarte de la próxima.', 'tinta-brava' ) . '</p>';
     endif;
     ?>
 
-    <h2 style="margin-top: 3rem;"><?php esc_html_e( 'Ferias pasadas', 'tinta-brava' ); ?></h2>
-    <p style="color: var(--color-muted); margin-bottom: 2rem;"><?php esc_html_e( 'Algunas de las ferias donde ya estuvimos.', 'tinta-brava' ); ?></p>
-
-    <div class="grid grid-3">
-      <?php
+    <?php
       $past = new WP_Query( array(
         'post_type'      => 'fair',
         'posts_per_page' => 6,
@@ -81,7 +77,14 @@ get_header();
         'meta_key' => 'fair_date',
         'order'   => 'DESC',
       ) );
-      if ( $past->have_posts() ) :
+    if ( $past->have_posts() ) :
+    ?>
+      <header class="section-head fairs-past">
+        <h2><?php esc_html_e( 'Ferias pasadas', 'tinta-brava' ); ?></h2>
+        <p><?php esc_html_e( 'Algunas de las ferias donde ya estuvimos.', 'tinta-brava' ); ?></p>
+      </header>
+      <div class="grid grid-3">
+        <?php
         while ( $past->have_posts() ) : $past->the_post();
           $date = get_post_meta( get_the_ID(), 'fair_date', true );
       ?>
@@ -93,10 +96,11 @@ get_header();
             <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 16 ) ); ?></p>
           </div>
         </div>
-      <?php endwhile; wp_reset_postdata(); endif; ?>
-    </div>
+      <?php endwhile; wp_reset_postdata(); ?>
+      </div>
+    <?php endif; ?>
 
-    <div class="section section-cta" style="margin-top: 4rem;">
+    <div class="section section-cta fairs-cta">
       <div class="cta-inner">
         <h2><?php esc_html_e( '¿Quieres que vayamos a tu feria?', 'tinta-brava' ); ?></h2>
         <p><?php esc_html_e( 'Si organizas una feria de diseño, ilustración o arte en Bogotá y crees que encajamos, escríbenos. Llevamos el taller a donde nos necesiten.', 'tinta-brava' ); ?></p>

@@ -27,7 +27,7 @@
 .woocommerce form .form-row textarea,
 .woocommerce form .form-row select {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   background: var(--color-paper-2);
   color: var(--color-ink);
   border: 1.5px solid var(--color-line);
@@ -97,9 +97,12 @@
 .woocommerce #place_order,
 .woocommerce a.checkout-button,
 .woocommerce button.button.alt {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  padding: 1.1rem 1.8rem;
+  min-height: 3rem;
+  padding: 0 var(--space-6);
   background: var(--color-terracotta);
   color: var(--color-fixed-light);
   border: 2px solid transparent;
@@ -112,8 +115,11 @@
 .woocommerce a.checkout-button:hover,
 .woocommerce button.button.alt:hover { background: color-mix(in srgb, var(--color-terracotta) 82%, black); color: var(--color-fixed-light); }
 .woocommerce a.button, .woocommerce button.button {
-  display: inline-block;
-  padding: 0.85rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
   background: transparent;
   color: var(--color-ink);
   border: 2px solid var(--color-ink);
